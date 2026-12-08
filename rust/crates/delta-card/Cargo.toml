@@ -1,0 +1,12 @@
+[package]
+name = "delta-card"
+version = "1.0.0"
+edition.workspace = true
+description = "Консольный драйвер сетевой карты Delta InsightPower (2400 8N1): probe/dump/provision/reset"
+
+[[bin]]
+name = "delta-card"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"

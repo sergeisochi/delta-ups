@@ -1,0 +1,9 @@
+[package]
+name = "delta-snmp"
+version = "1.0.0"
+edition.workspace = true
+description = "SNMPv1 клиент и UPS-MIB (RFC 1628) для сетевых карт Delta InsightPower"
+
+[dependencies]
+thiserror = "1"
+serde = { version = "1", features = ["derive"] }

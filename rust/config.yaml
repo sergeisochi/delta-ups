@@ -1,0 +1,45 @@
+name: "ИБП Delta (Rust)"
+version: "2.0.0"
+slug: deltaups_rs
+description: >-
+  ИБП Delta с сетевой картой InsightPower: чтение по SNMPv1 (UPS-MIB) и управление через
+  веб-карту, публикация в MQTT с автообнаружением в Home Assistant
+url: "https://github.com/sergeisochi/delta-ups/tree/main/rust"
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+services:
+  - mqtt:want
+map:
+  - config:rw
+panel_icon: mdi:power-plug-battery
+options:
+  ups_list: []
+  poll: 30
+  stale_seconds: 120
+  web_user: ""
+  web_pass: ""
+  topic_prefix: deltaups
+  entity_suffix: ""
+  mqtt_host: ""
+  mqtt_port: 1883
+  mqtt_user: ""
+  mqtt_pass: ""
+  debug: false
+schema:
+  ups_list:
+    - str
+  poll: int(5,3600)
+  stale_seconds: int(30,3600)
+  web_user: str?
+  web_pass: password?
+  topic_prefix: str?
+  entity_suffix: str?
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_user: str?
+  mqtt_pass: password?
+  debug: bool?

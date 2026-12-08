@@ -22,6 +22,7 @@ Home Assistant, карточка с плитками ИБП, пакетный с
 | [docs/07-fleet-reset.md](docs/07-fleet-reset.md) | парк из 10 карт: пакетный сброс, таблица MAC/адресов, режим DHCP |
 | [docs/08-troubleshooting.md](docs/08-troubleshooting.md) | все известные проблемы и их лечение |
 | **[docs/09-factory-reset.md](docs/09-factory-reset.md)** | **сброс карты к заводским: консоль, лог, заводские значения, проверка, автоматизация** |
+| [docs/10-rust-bridge.md](docs/10-rust-bridge.md) | аддон «ИБП Delta» на Rust 2.0.0: настройки в UI Supervisor, что проверено |
 | [docs/99-original-notes.md](docs/99-original-notes.md) | исходные заметки по плате (ведение с 17.10.2026), как есть |
 
 Для нейросетей: **[ai/llms.txt](ai/llms.txt)** · **[ai/AI_CONTEXT.md](ai/AI_CONTEXT.md)** ·

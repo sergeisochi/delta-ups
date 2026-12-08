@@ -1,0 +1,3 @@
+target/
+# зависимости лежат архивом vendor.tgz (офлайн-сборка в Supervisor)
+vendor/

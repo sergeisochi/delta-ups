@@ -1,0 +1,7 @@
+# Сборка аддона идёт без доступа в интернет: зависимости лежат в vendor.tar.gz
+# (распаковывается в Dockerfile). Для локальной разработки это тоже работает.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"

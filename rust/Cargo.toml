@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/delta-snmp", "crates/deltaups-bridge", "crates/delta-card"]
+
+[workspace.package]
+edition = "2021"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

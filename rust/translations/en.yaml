@@ -1,0 +1,36 @@
+configuration:
+  ups_list:
+    name: UPS list
+    description: >-
+      One line per UPS: "id | name | address | web login | password | W | Wh".
+      For a UPS without a network card (ESP32 reads the COM port): "id | name | mqtt | model ||| W | Wh".
+      Example: 137 | Delta Amplon R (rack) | 192.168.1.137 | admin | | 700 | 648
+  poll:
+    name: Poll interval, s
+  stale_seconds:
+    name: External source staleness, s
+    description: Seconds without MQTT data before an MQTT-fed UPS is reported offline.
+  web_user:
+    name: Card web login (control)
+    description: Needed for commands (battery test, cancel shutdown, buzzer). Leave empty to disable control.
+  web_pass:
+    name: Card web password
+    description: Delta cards require an empty password field - leave empty unless you changed it.
+  topic_prefix:
+    name: MQTT topic prefix
+    description: Default deltaups (compatible with the Python add-on). Use deltaups_rs to run side by side.
+  entity_suffix:
+    name: Entity name suffix
+    description: Empty for normal entity ids; _rs for a side-by-side test.
+  mqtt_host:
+    name: MQTT broker host
+    description: Leave empty to use the broker registered with Supervisor (Mosquitto add-on).
+  mqtt_port:
+    name: MQTT broker port
+  mqtt_user:
+    name: MQTT user
+  mqtt_pass:
+    name: MQTT password
+  debug:
+    name: Verbose log
+    description: Log every poll, topic and payload.
