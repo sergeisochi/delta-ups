@@ -61,7 +61,8 @@ OID лежат в таблицах UPS-MIB (RFC 1628), веб-вход — че�
 <br>
 
 <p align="center">
-  <img src="docs/images/card.png" alt="Карточка ИБП" width="420">
+  <img src="docs/images/card.png" alt="Карточка ИБП" width="420"><br>
+  <sub>Карточка <code>custom:delta-ups-card</code> для панели отдельного ИБП</sub>
 </p>
 
 ## Быстрый старт
