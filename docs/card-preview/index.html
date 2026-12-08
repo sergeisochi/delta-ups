@@ -1,0 +1,35 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<style>body{margin:0;padding:24px;background:#0b0f16;font-family:system-ui,sans-serif}
+h2{color:#8fb3cc;font-weight:500;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:0 0 14px}</style>
+<script type="module" src="./delta-ups-card.js"></script>
+</head><body>
+<h2>Delta UPS — тест мульти-ИБП</h2>
+<div id="app"></div>
+<script type="module">
+const mk = (slug, name, host, charge, loadPct, loadW, rt, status, onBatt, low, inV, outV, bV, dead=false) => {
+  const st = {};
+  const S = (f, v) => st[`sensor.delta_ups_${slug}_${f}`] = { entity_id: `sensor.delta_ups_${slug}_${f}`, state: String(v), attributes: {} };
+  S('charge', charge); S('load_pct', loadPct); S('load_w', loadW); S('runtime_min', rt);
+  S('input_v', inV); S('output_v', outV); S('battery_v', bV); S('battery', low ? 'низкий заряд' : 'норма');
+  st[`sensor.delta_ups_${slug}_status`] = { entity_id: `sensor.delta_ups_${slug}_status`,
+    state: dead ? 'unavailable' : status, attributes: { name, host, model: 'Amplon R' } };
+  st[`binary_sensor.delta_ups_${slug}_on_battery`] = { state: onBatt ? 'on' : 'off', attributes: {} };
+  st[`binary_sensor.delta_ups_${slug}_low_battery`] = { state: low ? 'on' : 'off', attributes: {} };
+  if (dead) { st[`sensor.delta_ups_${slug}_charge`].state = 'unavailable'; }
+  return st;
+};
+const hass = { states: {}, callService: (d, s, data) => console.log('callService', d, s, data), formatEntityState: () => '' };
+Object.assign(hass.states,
+  mk('137','ИБП Delta Amplon R (стойка)','192.168.1.137',100,46,259,102,'сеть',false,false,240,231,41.5),
+  mk('92','ИБП Delta Amplon R (дом)','192.168.1.92',78,34,238,64,'сеть',false,false,242,230,41.0),
+  mk('251','ИБП Delta (серверная)','192.168.1.251',41,88,616,12,'батарея',true,false,0,230,39.8),
+  mk('252','ИБП Delta (склад)','192.168.1.252',18,72,504,4,'батарея',true,true,0,229,38.4),
+  mk('253','ИБП Delta (мастерская)','192.168.1.253',96,12,84,240,'сеть',false,false,238,230,41.6),
+  mk('254','ИБП Delta (гараж)','192.168.1.254',0,0,0,0,'неизвестно',false,false,0,0,0,true),
+);
+const card = document.createElement('delta-ups-card');
+card.setConfig({ columns: 3 });
+card.hass = hass;
+document.getElementById('app').appendChild(card);
+window.__card = card;
+</script></body></html>

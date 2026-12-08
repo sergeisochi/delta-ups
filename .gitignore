@@ -1,0 +1,14 @@
+# служебное и секреты — не версионируем
+AGENTS.local*
+*.key
+*.pem
+*token*
+*secret*
+*password*
+__pycache__/
+*.pyc
+*.log
+tools/logs/
+# артефакты
+*.zip
+*.tar.gz

@@ -1,0 +1,40 @@
+name: ИБП Delta (сетевая карта)
+version: "1.2.1"
+slug: deltaups
+description: ИБП Delta Amplon R на сетевой карте InsightPower — данные и управление в Home Assistant (SNMPv1 → MQTT, много ИБП)
+url: http://192.168.1.114/sergei/ha-deltaups
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+services:
+  - mqtt:want
+map:
+  - config:rw
+options:
+  ups_list: ""
+  stale_seconds: 120
+  poll: 30
+  web_user: ""
+  web_pass: ""
+  log_url: ""
+  mqtt_host: ""
+  mqtt_port: 1883
+  mqtt_user: ""
+  mqtt_pass: ""
+schema:
+  ups_list: str
+  ups_host: str?
+  power_w: float?
+  batt_wh: float?
+  poll: int(10,3600)
+  stale_seconds: int(30,3600)
+  web_user: str
+  web_pass: password
+  log_url: str
+  mqtt_host: str
+  mqtt_port: int
+  mqtt_user: str
+  mqtt_pass: password

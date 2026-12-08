@@ -1,0 +1,564 @@
+{
+  "schema": "delta-ups-facts/1",
+  "generated_at": "2026-12-08",
+  "scope": "ИБП Delta Amplon R + сетевые карты InsightPower + аддон Home Assistant + парк карт",
+  "ups": {
+    "model": "Delta Amplon R",
+    "code": "GES102R202035",
+    "va": 1000,
+    "w": 700,
+    "topology": "on-line двойное преобразование",
+    "battery": {
+      "cells": 3,
+      "v": 12,
+      "ah": 18,
+      "wh": 648
+    },
+    "interfaces": [
+      "RS232 (DB-9)",
+      "слот SNMP"
+    ],
+    "rack_slot": "U16-U17 (шкаф 18U)",
+    "live_2026_12_08": {
+      "status": "сеть",
+      "charge_pct": 100,
+      "load_w": 357,
+      "load_pct": 49,
+      "input_v": 240,
+      "output_v": 231,
+      "output_hz": 49.9,
+      "battery_v": 41.5,
+      "battery_temp_c": 14
+    }
+  },
+  "card": {
+    "name": "Delta InsightPower SNMP",
+    "web_version": "UPS Web 1.17e",
+    "p_n": "3915101020-S-A",
+    "rev": "03",
+    "date": "31.12.2008",
+    "flash": "PLCC-32, наклейка 5063029800",
+    "ports": {
+      "lan": "левый RJ45, со светодиодами, RTL8201CP",
+      "com": "правый RJ45 без светодиодов, 2400 8N1"
+    },
+    "golden_finger": {
+      "1": "GND",
+      "2": "DC 9-24 В",
+      "3": "Txd → ИБП",
+      "4": "Rxd ← ИБП"
+    },
+    "dip": {
+      "ON/ON": "Console Configuration Mode",
+      "ON/OFF": "Environmental Sensor",
+      "OFF/ON": "Pass Through",
+      "OFF/OFF": "Normal Mode"
+    },
+    "defaults": {
+      "ip": "192.168.1.100",
+      "mask": "255.255.255.0",
+      "gw": "192.168.1.254",
+      "dns": "192.168.1.1",
+      "dhcp": "Disable",
+      "hostname": "INSIGHTPOWER"
+    },
+    "web_login": "challenge: md5(Username+Password+Challenge) → POST /tgi/login.tgi, cookie Delta; Password пустой"
+  },
+  "snmp": {
+    "version": "v1 only (v2c не отвечает)",
+    "port": 161,
+    "community": "public",
+    "access": "read-only",
+    "mib": "UPS-MIB RFC 1628 (1.3.6.1.2.1.33)",
+    "oids": {
+      "sysdescr": "1.3.6.1.2.1.1.1.0",
+      "mfr": "1.3.6.1.2.1.33.1.1.1.0",
+      "model": "1.3.6.1.2.1.33.1.1.2.0",
+      "fw": "1.3.6.1.2.1.33.1.1.3.0",
+      "name": "1.3.6.1.2.1.33.1.1.5.0",
+      "batt_status": "1.3.6.1.2.1.33.1.2.1.0",
+      "on_batt_sec": "1.3.6.1.2.1.33.1.2.2.0",
+      "mins_left": "1.3.6.1.2.1.33.1.2.3.0",
+      "charge": "1.3.6.1.2.1.33.1.2.4.0",
+      "batt_v": "1.3.6.1.2.1.33.1.2.5.0",
+      "temp": "1.3.6.1.2.1.33.1.2.7.0",
+      "in_v": "1.3.6.1.2.1.33.1.3.3.1.3.1",
+      "in_f": "1.3.6.1.2.1.33.1.3.3.1.4.1",
+      "src": "1.3.6.1.2.1.33.1.4.1.0",
+      "out_f": "1.3.6.1.2.1.33.1.4.2.0",
+      "out_v": "1.3.6.1.2.1.33.1.4.4.1.2.1",
+      "out_w": "1.3.6.1.2.1.33.1.4.4.1.4.1",
+      "load_pct": "1.3.6.1.2.1.33.1.4.4.1.5.1"
+    },
+    "src_text": {
+      "1": "другое",
+      "2": "нет выхода",
+      "3": "сеть",
+      "4": "байпас",
+      "5": "батарея",
+      "6": "повышение",
+      "7": "понижение"
+    }
+  },
+  "console": {
+    "speed": "2400 8N1",
+    "terminator": "\\r",
+    "char_delay_s": 0.06,
+    "login": "Enter → Password: → rstadmin → Password Mismatched! → Password: → admin → Main Menu",
+    "menu": {
+      "1": "User Manager",
+      "2": "System Configuration",
+      "3": "SNMP Access Control",
+      "4": "SNMP Trap",
+      "5": "Time Server",
+      "6": "Mail Server",
+      "7": "Wake On LAN",
+      "8": "Upgrade Firmware",
+      "9": "Soft Restart",
+      "a": "Reset All To Default",
+      "z": "Exit Without Save",
+      "0": "Save And Exit"
+    },
+    "sysconf": {
+      "1": "IP",
+      "2": "Subnet",
+      "3": "Gateway",
+      "4": "DNS/WINS",
+      "5": "BOOTP/DHCP",
+      "6": "HTTP Server",
+      "7": "Telnet Server",
+      "8": "HTTP port",
+      "9": "Telnet port",
+      "a": "SNMP port",
+      "b": "SNMP Trap port",
+      "c": "Host Name (NetBIOS)",
+      "d": "Contactor",
+      "e": "Location",
+      "f": "Status Stable",
+      "0": "Back"
+    },
+    "reset": "[a] → Are You Sure? [Y]es/[N]o => Y (только заглавная) → back to normal mode"
+  },
+  "addon": {
+    "slug": "d6391782_deltaups",
+    "name": "ИБП Delta (сетевая карта)",
+    "version": "1.2.1",
+    "image": "python:3.12-alpine + paho-mqtt 2.1.0",
+    "boot": "auto",
+    "dashboard": "http://192.168.1.111/delta-ups",
+    "card": "/config/www/delta-ups-card.js (custom:delta-ups-card)",
+    "options": [
+      "ups_list",
+      "poll (30)",
+      "stale_seconds (120)",
+      "web_user",
+      "web_pass",
+      "log_url",
+      "mqtt_host",
+      "mqtt_port (1883)",
+      "mqtt_user",
+      "mqtt_pass"
+    ],
+    "ups_list_format": "id | название | адрес | логин веба | пароль веба | Вт | Вт·ч",
+    "external_source_format": "id | название | mqtt | модель ||| Вт | Вт·ч",
+    "topics": {
+      "state": "deltaups/<id>/state",
+      "status": "deltaups/<id>/status",
+      "heartbeat": "deltaups/<id>/heartbeat",
+      "info": "deltaups/<id>/info",
+      "cmd": "deltaups/<id>/cmd",
+      "command": "deltaups/<id>/command",
+      "cmd_result": "deltaups/<id>/cmd_result",
+      "log": "deltaups/log",
+      "upses": "deltaups/upses"
+    },
+    "commands": [
+      "test_10s",
+      "test_until_low",
+      "test_abort",
+      "power_fail_test",
+      "power_restore_test",
+      "cancel_shutdown",
+      "buzzer_silence",
+      "buzzer_alarm"
+    ],
+    "entities": [
+      "sensor.delta_ups_<id>_status",
+      "sensor.delta_ups_<id>_charge",
+      "sensor.delta_ups_<id>_load_w",
+      "sensor.delta_ups_<id>_load_pct",
+      "sensor.delta_ups_<id>_runtime_min",
+      "sensor.delta_ups_<id>_input_v",
+      "sensor.delta_ups_<id>_output_v",
+      "sensor.delta_ups_<id>_battery_v",
+      "sensor.delta_ups_<id>_battery",
+      "binary_sensor.delta_ups_<id>_on_battery",
+      "binary_sensor.delta_ups_<id>_low_battery"
+    ]
+  },
+  "fleet_reset_2026_12_06": {
+    "count": 10,
+    "mode": "reset + DHCP Enable + hostname UPS-CARD-NN + Save And Exit",
+    "cards": [
+      {
+        "n": 1,
+        "name": "UPS-CARD-01",
+        "mac": "00:30:ab:26:90:eb",
+        "ip": "192.168.1.68 (был)"
+      },
+      {
+        "n": 2,
+        "name": "UPS-CARD-02",
+        "mac": "00:30:ab:26:8d:c7",
+        "ip": "192.168.1.33"
+      },
+      {
+        "n": 3,
+        "name": "UPS-CARD-03",
+        "mac": "00:30:ab:26:92:45",
+        "ip": "192.168.1.62"
+      },
+      {
+        "n": 4,
+        "name": "UPS-CARD-04",
+        "mac": "00:30:ab:26:bf:91",
+        "ip": "192.168.1.138"
+      },
+      {
+        "n": 5,
+        "name": "UPS-CARD-05",
+        "mac": "00:30:ab:26:8f:0c",
+        "ip": "192.168.1.125"
+      },
+      {
+        "n": 6,
+        "name": "UPS-CARD-06",
+        "mac": "00:30:ab:26:92:b0",
+        "ip": "192.168.1.49"
+      },
+      {
+        "n": 7,
+        "name": "UPS-CARD-07",
+        "mac": "00:30:ab:26:91:f7",
+        "ip": "192.168.1.42"
+      },
+      {
+        "n": 8,
+        "name": "UPS-CARD-08",
+        "mac": "00:30:ab:26:8d:f9",
+        "ip": "192.168.1.82"
+      },
+      {
+        "n": 9,
+        "name": "UPS-CARD-09",
+        "mac": "00:30:ab:26:ad:75",
+        "ip": "192.168.1.110"
+      },
+      {
+        "n": 10,
+        "name": "UPS-CARD-10",
+        "mac": "00:30:ab:26:ad:22",
+        "ip": "192.168.1.147"
+      }
+    ],
+    "online_card": {
+      "name": "рабочая карта стойки",
+      "ip": "192.168.1.137",
+      "mac": "00:30:ab:26:90:40",
+      "note": "НЕ сбрасывать: свои имя/пароль/NTP/SNMP"
+    }
+  },
+  "pitfalls": [
+    {
+      "id": "reset-capital-y",
+      "symptom": "сброс не выполняется",
+      "fix": "только заглавная Y"
+    },
+    {
+      "id": "rstadmin",
+      "symptom": "admin/password не пускает после сброса",
+      "fix": "rstadmin → admin"
+    },
+    {
+      "id": "console-hang",
+      "symptom": "консоль молчит после зависания в подменю",
+      "fix": "передёрнуть питание, переподключить COM RJ45"
+    },
+    {
+      "id": "one-web-session",
+      "symptom": "кнопки в HA «ok», ИБП не реагирует",
+      "fix": "аддон 1.2.1 перелогинивается и повторяет команду; не входить в веб параллельно"
+    },
+    {
+      "id": "snmp-v1-only",
+      "symptom": "SNMP молчит",
+      "fix": "только v1, community public, NMS 0.0.0.0"
+    },
+    {
+      "id": "scalar-oids",
+      "symptom": "напряжения 0/1",
+      "fix": "читать табличные OID 33.1.3.3.1.*/33.1.4.4.1.*"
+    },
+    {
+      "id": "mqtt-not-authorized",
+      "symptom": "rc=Not authorized",
+      "fix": "явные mqtt_host/user/pass"
+    },
+    {
+      "id": "units",
+      "symptom": "сущности не создаются",
+      "fix": "единицы W, V, min, %"
+    },
+    {
+      "id": "default-entity-id",
+      "symptom": "уродливые entity_id",
+      "fix": "default_entity_id в discovery"
+    },
+    {
+      "id": "dashboard-hyphen",
+      "symptom": "invalid_format url_path",
+      "fix": "дефис в url_path (delta-ups)"
+    },
+    {
+      "id": "sections-layout",
+      "symptom": "карта обрезана",
+      "fix": "panel + vertical-stack"
+    },
+    {
+      "id": "mins-left-empty",
+      "symptom": "нет автономии",
+      "fix": "оценка по batt_wh (80%/85%)"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 200,
+      "purpose": "файл проекта"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6706,
+      "purpose": "файл проекта"
+    },
+    {
+      "path": "deltaups/Dockerfile",
+      "bytes": 212,
+      "purpose": "образ python:3.12-alpine + paho-mqtt"
+    },
+    {
+      "path": "deltaups/README.md",
+      "bytes": 17332,
+      "purpose": "полное описание аддона (оригинал)"
+    },
+    {
+      "path": "deltaups/card/delta-ups-card.js",
+      "bytes": 16969,
+      "purpose": "карточка Lovelace «плитки ИБП»"
+    },
+    {
+      "path": "deltaups/config.yaml",
+      "bytes": 833,
+      "purpose": "манифест аддона: опции ups_list/poll/mqtt_*, схема"
+    },
+    {
+      "path": "deltaups/deltaups_mqtt.py",
+      "bytes": 26917,
+      "purpose": "мост: SNMPv1 GET, веб-логин карты, MQTT discovery и команды"
+    },
+    {
+      "path": "deltaups/run.sh",
+      "bytes": 648,
+      "purpose": "запуск, копирование карты в /config/www"
+    },
+    {
+      "path": "docs/01-ups-amplon-r.md",
+      "bytes": 3129,
+      "purpose": "раздел документации"
+    },
+    {
+      "path": "docs/02-card-hardware.md",
+      "bytes": 5074,
+      "purpose": "раздел документации"
+    },
+    {
+      "path": "docs/03-snmp.md",
+      "bytes": 4595,
+      "purpose": "раздел документации"
+    },
+    {
+      "path": "docs/04-card-console.md",
+      "bytes": 5440,
+      "purpose": "раздел документации"
+    },
+    {
+      "path": "docs/05-card-web.md",
+      "bytes": 4454,
+      "purpose": "раздел документации"
+    },
+    {
+      "path": "docs/06-home-assistant.md",
+      "bytes": 7707,
+      "purpose": "раздел документации"
+    },
+    {
+      "path": "docs/07-fleet-reset.md",
+      "bytes": 5732,
+      "purpose": "раздел документации"
+    },
+    {
+      "path": "docs/08-troubleshooting.md",
+      "bytes": 5891,
+      "purpose": "раздел документации"
+    },
+    {
+      "path": "docs/99-original-notes.md",
+      "bytes": 35813,
+      "purpose": "исходные заметки по плате (ведение с 17.10.2026)"
+    },
+    {
+      "path": "docs/card-preview/index.html",
+      "bytes": 2430,
+      "purpose": "дев-стенд карточки без HA (стабы 6 ИБП)"
+    },
+    {
+      "path": "docs/card-preview/shot.mjs",
+      "bytes": 598,
+      "purpose": "снятие превью через Playwright"
+    },
+    {
+      "path": "docs/screenshots/card-only.png",
+      "bytes": 62035,
+      "purpose": "превью одной карточки"
+    },
+    {
+      "path": "docs/screenshots/card-preview-multi.png",
+      "bytes": 968198,
+      "purpose": "превью плиток на 6 ИБП"
+    },
+    {
+      "path": "docs/screenshots/dash-delta-ups.png",
+      "bytes": 568235,
+      "purpose": "скриншот дашборда «ИБП Delta»"
+    },
+    {
+      "path": "pcb/InsightPower-SNMP-Card-User-Manual-EN.pdf",
+      "bytes": 466171,
+      "purpose": "руководство Delta на карту"
+    },
+    {
+      "path": "pcb/index.html",
+      "bytes": 17542,
+      "purpose": "веб-версия разбора платы"
+    },
+    {
+      "path": "pcb/photos/01-front.jpg",
+      "bytes": 770042,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/02-back.jpg",
+      "bytes": 495634,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/03-connectors.jpg",
+      "bytes": 256655,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/04-ups-label.jpg",
+      "bytes": 279492,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/05-front-annotated.jpg",
+      "bytes": 991896,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/c1-connectors.jpg",
+      "bytes": 108258,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/c2-soc.jpg",
+      "bytes": 100807,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/c3-phy-rtl8201.jpg",
+      "bytes": 256085,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/c4-flash-plcc.jpg",
+      "bytes": 269624,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/c5-golden-finger.jpg",
+      "bytes": 126410,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/c6-pcb-marking.jpg",
+      "bytes": 318205,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/c7-back-tongue.jpg",
+      "bytes": 120171,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/c8-back-sticker.jpg",
+      "bytes": 203264,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/c9-ups-label.jpg",
+      "bytes": 254369,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/v1-login-8stars.jpg",
+      "bytes": 68780,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/v2-menu-117e.jpg",
+      "bytes": 91513,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "pcb/photos/v3-web-login.jpg",
+      "bytes": 61639,
+      "purpose": "фото/кроп платы или шильдика"
+    },
+    {
+      "path": "repository.yaml",
+      "bytes": 121,
+      "purpose": "манифест репозитория аддонов HA"
+    },
+    {
+      "path": "tools/delta_card.py",
+      "bytes": 12511,
+      "purpose": "консольный драйвер карты: probe/dump/provision/reset"
+    },
+    {
+      "path": "tools/find_cards.py",
+      "bytes": 2041,
+      "purpose": "поиск карт в сети HTTP-сканом"
+    },
+    {
+      "path": "tools/snmp_check.py",
+      "bytes": 7218,
+      "purpose": "проверка ИБП по SNMP (UPS-MIB, без зависимостей)"
+    }
+  ],
+  "totals": {
+    "files": 45,
+    "bytes": 7027596
+  }
+}

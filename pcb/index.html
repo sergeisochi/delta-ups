@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta InsightPower SNMP Card — разбор платы из ИБП Amplon R 1 кВА</title>
+<style>
+  :root{--bg:#0f1620;--card:#16202c;--fg:#e8eef6;--dim:#9fb0c4;--acc:#f0a33c;--line:#26344a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 18px 70px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 6px}
+  h2{margin:34px 0 10px;font-size:1.2rem;border-bottom:1px solid var(--line);padding-bottom:6px}
+  h3{margin:22px 0 8px;font-size:1.02rem;color:var(--acc)}
+  .sub{color:var(--dim);margin:0 0 18px}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.94rem}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#1d2a3a}
+  code{background:#1d2a3a;padding:1px 5px;border-radius:4px;font-size:.9em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  figure img{width:100%;display:block;cursor:zoom-in}
+  figcaption{padding:7px 10px;color:var(--dim);font-size:.84rem}
+  .note{background:#241d10;border-left:3px solid var(--acc);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .ok{background:#101f16;border-left:3px solid #4bbf73;padding:10px 14px;border-radius:6px;margin:14px 0}
+  a{color:var(--acc)}
+  ul{padding-left:22px}
+  .big{grid-column:1/-1}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>Плата из ИБП Delta Amplon R 1 кВА — сетевая карта SNMP (Delta InsightPower, «golden finger»)</h1>
+<p class="sub">Опознано по маркировке <code>KIT P/N 3915101020-S-A</code> / <code>REV:03</code> / <code>12/31/2008</code>
++ шильдику ИБП <code>GES102R202035</code> + руководству Delta на карту <code>InsightPower</code>.
+Совпадение с руководством — буквальное: два RJ45, DIP на 2 секции, позолоченный гребень на 10 контактов, жёлтый и зелёный светодиоды.</p>
+
+<div class="grid">
+  <figure class="big"><img src="photos/05-front-annotated.jpg" alt="лицо платы с номерами узлов"><figcaption>Лицо платы: 1 — DIP, 2 — кнопка, 3 — COM (RJ45), 4 — LAN (RJ45 с магнетикой), 5 — SoC, 6 — флеш в PLCC-панели, 7 — RTL8201CP, 8 — генератор 50 МГц, 9 — «golden finger», 10 — шильдик P/N</figcaption></figure>
+  <figure><img src="photos/02-back.jpg" alt="оборот платы"><figcaption>Оборот: инвентарная наклейка <code>Sovintel 0630-5617</code>, штрих-код <code>00-30-AB-26-90-40</code>, <code>CM-2</code>, <code>WZ-2</code>, <code>94V-0</code>, <code>E211670</code></figcaption></figure>
+  <figure><img src="photos/03-connectors.jpg" alt="кромка с разъёмами"><figcaption>Кромка: два RJ45, кнопка, синий DIP «1 2 ON↓» (обе секции вверх = OFF = Normal Mode)</figcaption></figure>
+  <figure><img src="photos/04-ups-label.jpg" alt="шильдик ИБП"><figcaption>Шильдик ИБП: <code>MODEL GES102R202035</code>, 1000 ВА / 700 Вт, <code>S/N A0C10702945WE</code></figcaption></figure>
+</div>
+
+<h2>1. Что это</h2>
+
+<div class="ok">
+<b>ИБП</b> — Delta <b>Amplon R 1 кВА</b>, артикул <b>GES102R202035</b>, s/n <code>A0C10702945WE</code>:
+on-line с двойным преобразованием, 1000 ВА / 700 Вт, 2U в 19", интерфейсы RS232 (DB-9) + слот SNMP, снят с производства.<br><br>
+<b>Плата</b> — <b>сетевая карта Delta InsightPower для ИБП</b> в исполнении <b>с «golden finger»</b>
+(позолоченный гребень, вставляется в слот SNMP на шасси). Не «мозг» ИБП, а модуль удалённого
+мониторинга: веб, SNMP, telnet, e-mail, планировщик выключения серверов.
+</div>
+
+<p>Цитата из руководства Delta (гл. 1, «Model Differences»):</p>
+<p style="color:#9fb0c4;border-left:3px solid #26344a;padding-left:12px">
+«There are 2 models for SNMP card: One is <b>InsightPower SNMP card with golden finger connector</b>,
+the other one is mini SNMP card… There is an <b>additional COM port</b> for InsightPower SNMP card with
+golden finger. This COM port is used to do the configuration or connect to a environmental sensor box.»
+</p>
+
+<p>То есть у «большой» карты два RJ45 (сеть + COM) и гребень, у «mini» — один RJ45 и меньше плата.
+Наша — большая: два RJ45 на месте, гребень на месте.</p>
+
+<h2>2. Как опознано</h2>
+<table>
+<tr><th>Признак на фото</th><th>Что даёт</th></tr>
+<tr><td>Шильдик <code>MODEL: GES102R202035</code>, <code>1000VA,700W</code>, <code>S/N A0C10702945WE</code></td><td>ИБП <b>Delta Amplon R 1 кВА</b> (артикул ищется: deltaps.ru, Quick Guide Delta)</td></tr>
+<tr><td><code>CM-2</code> и на шильдике ИБП, и на наклейке оборота платы</td><td>общая маркировка Delta</td></tr>
+<tr><td>Два RJ45 + 2-секционный DIP + позолоченный гребень</td><td>исполнение карты <b>«golden finger»</b>, а не «mini»</td></tr>
+<tr><td><code>KIT P/N: 3915101020-S-A</code>, <code>REV:03 CODE:00</code>, <code>12/31/2008</code>, <code>F/T:</code></td><td>заводская маркировка платы Delta: ревизия 03, декабрь 2008</td></tr>
+<tr><td><code>REALTEK RTL8201CP</code> (U2), дата-код <code>0845</code></td><td>PHY Ethernet 10/100 — у платы есть настоящая сеть</td></tr>
+<tr><td>Наклейка на флеше <code>5063029800</code>, <code>D/C: 1012</code></td><td>заводская прошитая микросхема, <b>замена 2012 г.</b> (10-я неделя) — сервис</td></tr>
+<tr><td><code>Sovintel 0630-5617</code>, штрих-код <code>00-30-AB-26-90-40</code></td><td>инвентарный учёт «Совинтел» (Golden Telecom) — плата из их парка</td></tr>
+<tr><td><code>WZ-2</code>, <code>94V-0</code>, <code>E211670</code> на обороте</td><td>класс горючести и UL-файл завода печатных плат</td></tr>
+</table>
+<p>Размер по паспорту <b>130 × 60 мм</b>; по фото (линейка — корпус RJ45 = 15,9 мм) выходит ≈ 110 × 55 мм — с учётом перспективы сходится.</p>
+
+<h2>3. Что на плате</h2>
+<table>
+<tr><th>№</th><th>Узел</th><th>Комментарий</th></tr>
+<tr><td>1</td><td><b>DIP-переключатель SW1/SW2</b></td><td>выбор режима; на фото обе секции вверх = <b>OFF = Normal Mode</b></td></tr>
+<tr><td>2</td><td>круглая кнопка</td><td>сброс/перезагрузка (в руководстве не описана — вероятно, сервисная)</td></tr>
+<tr><td>3</td><td><b>порт COM</b>, RJ45 без светодиодов</td><td>консоль 2400 8N1 либо «environmental sensor box»</td></tr>
+<tr><td>4</td><td><b>порт LAN</b>, экранированный RJ45 с магнетикой</td><td>10/100 Мбит/с, светодиоды в самом разъёме</td></tr>
+<tr><td>5</td><td><b>SoC</b> в QFP</td><td>маркировка затёрта (фрагменты <code>…1809</code>, <code>SDC…</code>, <code>Taiwan</code>); синий круглый след — термопрокладка/наклейка ОТК, <b>радиатора нет</b></td></tr>
+<tr><td>6</td><td><b>флеш прошивки в панели PLCC-32</b></td><td>наклейка <code>5063029800</code> / <code>D/C 1012</code>; микросхема помечена <code>70-4C…</code>, <code>1007150-L</code></td></tr>
+<tr><td>7</td><td><b>REALTEK RTL8201CP</b> (U2)</td><td>PHY Ethernet 10/100, LQFP-48, партия 0845</td></tr>
+<tr><td>8</td><td>генератор <b>50.000 МГц</b> (YXC)</td><td>4-выводной, тактирование SoC/PHY</td></tr>
+<tr><td>9</td><td><b>«golden finger»</b>: 10 контактов</td><td>шелкография <code>2 4 6 8 10</code> — сторона компонентов (см. распиновку)</td></tr>
+<tr><td>10</td><td>шильдик <code>P/N 3915101020-S-A</code></td><td><code>REV:03</code>, <code>12/31/2008</code></td></tr>
+</table>
+
+<div class="grid">
+  <figure><img src="photos/c1-connectors.jpg" alt="разъёмы"><figcaption>Два RJ45, кнопка, DIP: COM (без светодиодов) + LAN (с экраном и магнетикой)</figcaption></figure>
+  <figure><img src="photos/c3-phy-rtl8201.jpg" alt="RTL8201CP"><figcaption><code>REALTEK / RTL8201CP / 0845 TAIWAN</code> — PHY 10/100</figcaption></figure>
+  <figure><img src="photos/c4-flash-plcc.jpg" alt="флеш PLCC"><figcaption>Флеш в панели PLCC-32, наклейка <code>5063029800</code>, <code>D/C: 1012</code></figcaption></figure>
+  <figure><img src="photos/c5-golden-finger.jpg" alt="гребень"><figcaption>Гребень: номера <code>2 4 6 8 10</code> — контакты стороны компонентов</figcaption></figure>
+  <figure><img src="photos/c2-soc.jpg" alt="SoC"><figcaption>SoC: синий круг — остаток термопрокладки, радиатор утрачен</figcaption></figure>
+  <figure><img src="photos/c6-pcb-marking.jpg" alt="маркировка"><figcaption><code>3915101020-S-A</code>, <code>12/31/2008</code>, <code>REV:03 CODE:00</code>, <code>F/T: -</code></figcaption></figure>
+  <figure><img src="photos/c7-back-tongue.jpg" alt="гребень с оборота"><figcaption>Гребень с оборота: широкие позолоченные ламели (питание + пара сигналов)</figcaption></figure>
+  <figure><img src="photos/c8-back-sticker.jpg" alt="наклейка"><figcaption>Оборот: <code>00-30-AB-26-90-40</code> / <code>CM-2</code> (Delta)</figcaption></figure>
+</div>
+
+<h2>4. Разъёмы, режимы, индикация (по руководству Delta)</h2>
+
+<h3>Golden finger, 10 контактов</h3>
+<table>
+<tr><th>Сторона пайки (нечётные)</th><th></th><th>Сторона компонентов (чётные)</th><th></th></tr>
+<tr><td>1</td><td>GND</td><td>2</td><td><b>DC 9–24 В</b> (питание карты, ≤ 1 Вт)</td></tr>
+<tr><td>3</td><td><b>Txd → ИБП</b></td><td>4</td><td><b>Rxd ← ИБП</b></td></tr>
+<tr><td>5, 7, 9</td><td>NC</td><td>6, 8, 10</td><td>NC</td></tr>
+</table>
+<p>Значит карту можно оживить на столе: 9–24 В на 1(−) и 2(+), обмен по 3/4.</p>
+
+<h3>DIP-переключатель (исполнение «golden finger»)</h3>
+<table>
+<tr><th>SW1</th><th>SW2</th><th>Режим</th></tr>
+<tr><td>ON</td><td>ON</td><td>конфигурирование через консоль</td></tr>
+<tr><td>ON</td><td>OFF</td><td>режим внешнего датчика среды</td></tr>
+<tr><td>OFF</td><td>ON</td><td>Pass Through Mode</td></tr>
+<tr><td>OFF</td><td>OFF</td><td><b>Normal Mode</b> (рабочий; на фото — он)</td></tr>
+</table>
+<p>У «mini»-версии логика обратная — не перепутать.</p>
+
+<h3>Светодиоды (в разъёме LAN)</h3>
+<table>
+<tr><th>Жёлтый</th><th>Зелёный</th><th>Состояние</th></tr>
+<tr><td>мигает 0,2 с</td><td>горит</td><td>нормальная работа</td></tr>
+<tr><td>мигает 1 с</td><td>горит</td><td>нет связи с ИБП (UPS Disconnect)</td></tr>
+<tr><td>—</td><td>не горит</td><td>отказ оборудования/сети</td></tr>
+</table>
+
+<h3>Заводские умолчания</h3>
+<ul>
+<li>IP <code>192.168.1.100</code>, имя хоста <code>InsightPower</code>; поиск в LAN утилитой <b>EzSetting</b> по <b>UDP 3456</b>;</li>
+<li>веб <code>http://&lt;ip&gt;/</code>, telnet <code>telnet &lt;ip&gt;</code>; логин/пароль <b>admin / password</b>;</li>
+<li>сброс админа: консольный кабель + <b>оба DIP в ON</b>, в течение 30 с ввести <code>rstadmin</code>;</li>
+<li>консоль: <b>2400 бод, 8 бит, без чётности, 1 стоп-бит</b>, без потока (кабель RJ45→DB9 из комплекта);</li>
+<li>прошивка обновляется по вебу/telnet или Windows-утилитой; есть MIB Delta и «InsightPower Client» (агент выключения серверов).</li>
+</ul>
+
+<h2>5. Сам ИБП (для контекста)</h2>
+<p><b>Delta Amplon R 1 кВА</b>, <code>GES102R202035</code>: on-line, двойное преобразование,
+<b>1000 ВА / 700 Вт</b>, вход 80–280 В, КМ &gt; 0,97, iTHD &lt; 5 %, выход 4 × IEC C13,
+440 × 450 × 89 мм, 6,7 кг, батарея — внешним модулем, интерфейсы RS232 (DB-9) + слот SNMP,
+EN 62040-1, снят с производства. В этот слот и вставляется разбираемая карта.</p>
+
+<h2>6. Состояние и на что смотреть</h2>
+<div class="note">
+<ul>
+<li>Плата б/у, история неизвестна: следы флюса/пайки у разъёмов, синий круг на SoC (термопрокладка от снятого радиатора либо наклейка ОТК), <b>прошивка менялась в 2012 г.</b></li>
+<li>Микросхема прошивки в <b>панели</b> — её можно снять и прочитать программатором (TL866/CH341 + переходник PLCC-32): по строкам дампа подтверждается модель, версия «UPS Web», MAC и тип SoC.</li>
+<li><b>Безопасность</b>: прошивка 2008–2012 гг. — HTTP с MD5-авторизацией, <b>SNMPv1</b>, telnet, заводской <code>admin/password</code>. В рабочую сеть такую карту ставить нельзя — только отдельный management-VLAN.</li>
+<li>Без ИБП карта почти бесполезна (умеет только протокол ИБП), но как донор (RJ45 с магнетикой, RTL8201CP, флеш, гребень) и объект для чтения прошивки — интересна.</li>
+</ul>
+</div>
+
+<h2>7. Что можно сделать дальше</h2>
+<ol>
+<li><b>Оживить на столе</b>: 12 В на контакты 1/2 гребня, консольный кабель в COM, DIP ON/ON → должен появиться текст «UPS Web Card Main Menu», вход <code>admin/password</code>.</li>
+<li><b>Поднять веб</b>: DIP OFF/OFF, LAN в коммутатор, <code>http://192.168.1.100/</code> (или найти EzSetting / arp).</li>
+<li><b>Снять дамп флеша</b> и посмотреть версию прошивки и тип SoC (обновлений от Delta уже не будет).</li>
+<li>Если ИБП жив — карта даст SNMP-мониторинг (шаблон Zabbix под Delta MIB придётся писать руками), но только в изолированном сегменте.</li>
+</ol>
+
+<h2>8. Файлы</h2>
+<ul>
+<li><a href="docs/InsightPower-SNMP-Card-User-Manual-EN.pdf">InsightPower UPS SNMP Card User's Manual (PDF)</a> — первоисточник по режимам, распиновке и умолчаниям</li>
+<li><a href="photos/01-front.jpg">01-front.jpg</a>, <a href="photos/02-back.jpg">02-back.jpg</a>, <a href="photos/03-connectors.jpg">03-connectors.jpg</a>, <a href="photos/04-ups-label.jpg">04-ups-label.jpg</a> — исходные фото</li>
+<li><a href="photos/05-front-annotated.jpg">05-front-annotated.jpg</a> — лицо платы с номерами узлов</li>
+<li>Кропы: <a href="photos/c1-connectors.jpg">c1</a>, <a href="photos/c2-soc.jpg">c2</a>, <a href="photos/c3-phy-rtl8201.jpg">c3</a>, <a href="photos/c4-flash-plcc.jpg">c4</a>, <a href="photos/c5-golden-finger.jpg">c5</a>, <a href="photos/c6-pcb-marking.jpg">c6</a>, <a href="photos/c7-back-tongue.jpg">c7</a>, <a href="photos/c8-back-sticker.jpg">c8</a>, <a href="photos/c9-ups-label.jpg">c9</a></li>
+</ul>
+
+<p class="sub" style="margin-top:30px">Разбор сделан по фото; спорные элементы намеренно помечены как «вероятно». Уточнения по SoC — после дампа прошивки.</p>
+
+<script>
+document.querySelectorAll('figure img').forEach(function(img){
+  img.addEventListener('click', function(){ window.open(img.src, '_blank'); });
+});
+</script>
+</div></body></html>

@@ -1,0 +1,10 @@
+import { chromium } from '/srv/dsh-workspace/.tools/pw/pw.mjs';
+const b = await chromium.launch({ args: ['--no-sandbox'] });
+const ctx = await b.newContext({ viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 2, locale: 'ru-RU' });
+const p = await ctx.newPage();
+p.on('console', m => { if (m.type() === 'error') console.log('console:', m.text().slice(0, 160)); });
+await p.goto('file:///tmp/card-test/inline.html', { waitUntil: 'load' });
+await p.waitForTimeout(2500);
+await p.screenshot({ path: '/tmp/card-test/preview.png', fullPage: true });
+console.log('preview ok');
+await b.close();
