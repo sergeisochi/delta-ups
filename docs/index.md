@@ -20,9 +20,9 @@ title: ИБП Delta → Home Assistant
 
 ## Установка
 
-1. Home Assistant → **Настройки → Дополнения → ⋮ → Репозитории**
+1. Home Assistant → **Настройки → Приложения → Установить приложение** → **⋮ → Репозитории**
 2. Добавить `https://github.com/sergeisochi/delta-ups`
-3. Установить **«ИБП Delta (Rust)»**, заполнить список ИБП, запустить
+3. Установить **«ИБП Delta (Rust)»** (вкладка «Информация» → Install), заполнить список ИБП, запустить
 4. Брокер MQTT не настраивается: аддон берёт его у Supervisor
 
 📖 [Пошаговая инструкция](https://github.com/sergeisochi/delta-ups/blob/main/docs/11-install-addon.md) ·

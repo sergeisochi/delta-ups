@@ -8,7 +8,7 @@
 Два аддона (Rust 2.0 и Python 1.2), утилиты для SNMP и консоли 2400 8N1, полная документация по железу.
 
 [![License](https://img.shields.io/badge/license-MIT-ffb347?style=flat-square&labelColor=05080e)](LICENSE)
-[![Home Assistant add-on](https://img.shields.io/badge/Home%20Assistant-add--on-41bdf5?style=flat-square&labelColor=05080e)](#быстрый-старт)
+[![Home Assistant app](https://img.shields.io/badge/Home%20Assistant-app%20(add--on)-41bdf5?style=flat-square&labelColor=05080e)](#быстрый-старт)
 [![Rust](https://img.shields.io/badge/Rust-2.0.0-dea584?style=flat-square&labelColor=05080e)](rust/)
 [![Tests](https://img.shields.io/badge/tests-43%20passed-brightgreen?style=flat-square&labelColor=05080e)](https://github.com/sergeisochi/delta-ups/actions/workflows/ci.yml)
 [![CI](https://github.com/sergeisochi/delta-ups/actions/workflows/ci.yml/badge.svg)](https://github.com/sergeisochi/delta-ups/actions/workflows/ci.yml)
@@ -67,11 +67,16 @@ OID лежат в таблицах UPS-MIB (RFC 1628), веб-вход — че�
 
 ## Быстрый старт
 
-### Вариант 1 — аддон Home Assistant (рекомендуется)
+### Вариант 1 — приложение Home Assistant (рекомендуется)
 
-1. **Настройки → Дополнения → Магазин → ⋮ → Репозитории** → добавить
+1. **Настройки → Приложения → Установить приложение** (Settings → Apps → Install app) — откроется
+   магазин приложений. В нём **⋮ → Репозитории → Добавить** и вставить
    `https://github.com/sergeisochi/delta-ups`
-2. Обновить список, установить **«ИБП Delta (Rust)»** (2.0.0) или «ИБП Delta (сетевая карта)» (1.2.1, Python).
+   <sub>Терминология: с Home Assistant **2026.2** «дополнения» переименованы в **«приложения»** (Apps).
+   На старых версиях те же шаги: «Настройки → Дополнения → Магазин дополнений → ⋮ → Репозитории»;
+   в терминале — `ha apps …`.</sub>
+2. Открыть приложение **«ИБП Delta (Rust)»** → вкладка **Информация → Установить**, затем
+   вкладка **Настройки** (заполнить `ups_list`) и **Информация → Запустить**.
 3. В настройках аддона заполнить список ИБП:
 
    ```text

@@ -18,13 +18,13 @@ configuration:
     description: Delta cards require an empty password field - leave empty unless you changed it.
   topic_prefix:
     name: MQTT topic prefix
-    description: Default deltaups (compatible with the Python add-on). Use deltaups_rs to run side by side.
+    description: Default deltaups (compatible with the Python app). Use deltaups_rs to run side by side.
   entity_suffix:
     name: Entity name suffix
     description: Empty for normal entity ids; _rs for a side-by-side test.
   mqtt_host:
     name: MQTT broker host
-    description: Leave empty to use the broker registered with Supervisor (Mosquitto add-on).
+    description: Leave empty to use the broker registered with Supervisor (Mosquitto app).
   mqtt_port:
     name: MQTT broker port
   mqtt_user:
