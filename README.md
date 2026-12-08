@@ -5,7 +5,7 @@
 # ИБП Delta → Home Assistant
 
 **Сетевая карта Delta InsightPower: SNMPv1 + веб-управление → MQTT discovery.**<br>
-Два аддона (Rust 2.0 и Python 1.2), утилиты для SNMP и консоли 2400 8N1, полная документация по железу.
+Два приложения (Rust 2.0 и Python 1.2 — бывшие аддоны), утилиты для SNMP и консоли 2400 8N1, полная документация по железу.
 
 [![License](https://img.shields.io/badge/license-MIT-ffb347?style=flat-square&labelColor=05080e)](LICENSE)
 [![Home Assistant app](https://img.shields.io/badge/Home%20Assistant-app%20(add--on)-41bdf5?style=flat-square&labelColor=05080e)](#быстрый-старт)
@@ -33,7 +33,7 @@ OID лежат в таблицах UPS-MIB (RFC 1628), веб-вход — че�
 
 ```text
 ИБП Delta ── SNMPv1 :161 ──┐
-   + карта InsightPower    ├──► аддон HA ── MQTT ──► Home Assistant (11 сущностей + панель)
+   + карта InsightPower    ├──► приложение HA ── MQTT ──► Home Assistant (11 сущностей + панель)
         └── HTTP :80 ──────┘   (Rust / Python)
 ```
 
@@ -49,7 +49,7 @@ OID лежат в таблицах UPS-MIB (RFC 1628), веб-вход — че�
 | 🧠 **Умная автономия** | карта не отдаёт остаток — считаем по ёмкости АКБ и текущей нагрузке |
 | 🛰 **Внешние источники** | ИБП без карты: ESP32 читает COM-порт и публикует JSON в тот же топик |
 | 🧾 **MQTT discovery** | сущности появляются сами, `retain`, `availability`, `heartbeat` |
-| 🦀 **Rust-аддон 2.0** | бинарь 734 КБ вместо образа ~50 МБ, 43 теста, брокер берётся у Supervisor |
+| 🦀 **Приложение на Rust 2.0** | бинарь 734 КБ вместо образа ~50 МБ, 43 теста, брокер берётся у Supervisor |
 | 🛠 **Утилиты** | проверка SNMP, поиск карт в сети, прошивка имени/DHCP, сброс к заводским через консоль 2400 8N1 |
 
 ## Как выглядит
@@ -77,14 +77,14 @@ OID лежат в таблицах UPS-MIB (RFC 1628), веб-вход — че�
    в терминале — `ha apps …`.</sub>
 2. Открыть приложение **«ИБП Delta (Rust)»** → вкладка **Информация → Установить**, затем
    вкладка **Настройки** (заполнить `ups_list`) и **Информация → Запустить**.
-3. В настройках аддона заполнить список ИБП:
+3. В настройках приложения заполнить список ИБП:
 
    ```text
    137 | ИБП Delta Amplon R (стойка) | 192.168.1.137 | <логин веб-карты> | | 700 | 648
    ```
 
    поля: `id | название | адрес | логин веб-карты | пароль | номинал, Вт | ёмкость АКБ, Вт·ч`
-4. Запустить. Брокер MQTT искать не нужно — аддон объявляет `services: mqtt:want` и берёт его у Supervisor.
+4. Запустить. Брокер MQTT искать не нужно — приложение объявляет `services: mqtt:want` и берёт его у Supervisor.
 
 После запуска в MQTT появятся устройство «ИБП …» и 11 сущностей `sensor.delta_ups_<id>_*`.
 Готовая карточка Lovelace — `/config/www/delta-ups-card.js` (Ресурсы → добавить как JS-модуль).
@@ -150,14 +150,14 @@ python3 tools/delta_card.py probe --port /dev/ttyUSB0   # консоль кар�
 | [docs/03-snmp.md](docs/03-snmp.md) | SNMP: OID UPS-MIB, что карта реально отдаёт, грабли с таблицами |
 | [docs/04-card-console.md](docs/04-card-console.md) | консоль 2400 8N1: вход, меню, настройка |
 | [docs/05-card-web.md](docs/05-card-web.md) | веб-интерфейс карты и challenge-логин |
-| [docs/06-home-assistant.md](docs/06-home-assistant.md) | аддон: опции, топики, сущности, команды |
+| [docs/06-home-assistant.md](docs/06-home-assistant.md) | приложение: опции, топики, сущности, команды |
 | [docs/07-fleet-reset.md](docs/07-fleet-reset.md) | парк карт: сброс, имена, проверка |
 | [docs/08-troubleshooting.md](docs/08-troubleshooting.md) | все известные проблемы и их лечение |
 | [**docs/09-factory-reset.md**](docs/09-factory-reset.md) | **сброс карты к заводским: реальный лог консоли, заводские значения, проверка** |
-| [docs/10-rust-bridge.md](docs/10-rust-bridge.md) | аддон на Rust 2.0.0: что проверено, как переключаться |
-| [**docs/11-install-addon.md**](docs/11-install-addon.md) | **установка аддона в свой HA: репозиторий, опции, панель, проблемы** |
+| [docs/10-rust-bridge.md](docs/10-rust-bridge.md) | приложение на Rust 2.0.0: что проверено, как переключаться |
+| [**docs/11-install-addon.md**](docs/11-install-addon.md) | **установка приложения в свой HA: репозиторий, опции, панель, проблемы** |
 | [docs/99-original-notes.md](docs/99-original-notes.md) | исходные заметки по плате, как есть |
-| [rust/DOCS.md](rust/DOCS.md) | документация аддона (её же показывает Supervisor) |
+| [rust/DOCS.md](rust/DOCS.md) | документация приложения (её же показывает вкладка «Документация») |
 | [rust/README.md](rust/README.md) | устройство кода: крейты, тесты, сборка |
 
 ## Утилиты
@@ -179,14 +179,14 @@ cd rust && tar -xzf vendor.tgz && cargo build --release --offline && cargo test 
 ./target/release/deltaups-bridge --list-checks --options /tmp/options.json
 ```
 
-Исходники аддона — в [`rust/`](rust/) (он же папка аддона для Supervisor: `config.yaml`, `Dockerfile`,
+Исходники приложения — в [`rust/`](rust/) (он же папка приложения для Supervisor: `config.yaml`, `Dockerfile`,
 `translations/`), Python-версия — в [`deltaups/`](deltaups/). CI собирает и тестирует Rust на каждый пуш.
 
 ## Ограничения
 
 * карта понимает **только SNMPv1** (community `public`, read-only) — v2c молчит;
-* карта держит **одну веб-сессию**: вход в её веб-интерфейс из браузера обрывает управление из аддона
-  (аддон перелогинивается сам);
+* карта держит **одну веб-сессию**: вход в её веб-интерфейс из браузера обрывает управление из приложения
+  (приложение перелогинивается само);
 * `upsEstimatedMinutesRemaining` карта отдаёт пустым — автономия считается по ёмкости АКБ;
 * прошивка карты закрытая, обновлений нет; сброс к заводским — только через консоль (см. docs/09).
 

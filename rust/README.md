@@ -1,10 +1,10 @@
 # Аддон «ИБП Delta (Rust)» 2.0.0
 
-Мост «SNMPv1 + веб-карта → MQTT discovery» на Rust. Эта папка — **готовый аддон Home Assistant**
+Мост «SNMPv1 + веб-карта → MQTT discovery» на Rust. Эта папка — **готовый приложение Home Assistant**
 (`config.yaml`, `Dockerfile`, `translations/`, `DOCS.md`): её видит Supervisor, если репозиторий
 добавлен в магазин. Топики, сущности и опции совместимы с Python-версией (`../deltaups/`).
 
-Документация для пользователя — [`DOCS.md`](DOCS.md) (она же показывается в интерфейсе аддона),
+Документация для пользователя — [`DOCS.md`](DOCS.md) (она же показывается в интерфейсе приложения),
 история версий — [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Состав
@@ -15,7 +15,7 @@ rust/
 └── crates/
     ├── delta-snmp/               библиотека: BER, UPS-MIB (RFC 1628), типизированный UpsData
     │   └── tests/fixtures/       сырой ответ живой карты (395 байт) — тест на реальных данных
-    ├── deltaups-bridge/          сам аддон-мост (бинарник 717 КБ)
+    ├── deltaups-bridge/          сам приложение-мост (бинарник 717 КБ)
     └── delta-card/               консольный драйвер карты: probe/dump/reset/provision (306 КБ)
 ```
 
@@ -60,14 +60,14 @@ t=247.6 status=сеть      on_battery=False
 ```
 
 и в MQTT ушло `deltaups_rs/137/cmd_result = test_10s: ok`. Тестовые топики и сущности после
-проверки удалены, Python-аддон перезапущен (карта держит одну веб-сессию).
+проверки удалены, Python-приложение перезапущен (карта держит одну веб-сессию).
 
 ## Как установить в Home Assistant
 
 1. **Настройки → Приложения → Установить приложение** → **⋮ → Репозитории** → добавить
    репозиторий с этим приложением (в HA до 2026.2 — «Дополнения → Магазин дополнений»).
 2. Установить «ИБП Delta (Rust)», заполнить `ups_list` и (при необходимости) `web_user`/`web_pass`.
-3. Брокер MQTT не настраивается: аддон объявляет `services: mqtt:want` и берёт его у Supervisor.
+3. Брокер MQTT не настраивается: приложение объявляет `services: mqtt:want` и берёт его у Supervisor.
 4. Для сравнения с Python-версией на том же HA — `topic_prefix: deltaups_rs`, `entity_suffix: _rs`.
 
 ## Как собирать
@@ -78,13 +78,13 @@ cargo test            # 37 тестов, без сети и без ИБП
 cargo build --release # бинарники в target/release/
 ```
 
-Кросс-сборка для HA-аддона — `Dockerfile` (multi-stage: `rust:1-alpine` → `alpine:3.20`).
+Кросс-сборка для HA-приложения — `Dockerfile` (multi-stage: `rust:1-alpine` → `alpine:3.20`).
 Для aarch64 собирать на самой машине или через `docker buildx --platform linux/arm64`.
 
 ## Запуск моста
 
 ```bash
-# как аддон (опции читаются из /data/options.json — те же имена, что в config.yaml)
+# как приложение (опции читаются из /data/options.json — те же имена, что в config.yaml)
 deltaups-bridge
 
 # отладка
@@ -132,7 +132,7 @@ delta-card provision --hostname UPS-CARD-11 --port /dev/ttyUSB0   # сброс +
 
 ## Переключение выполнено (08.12.2026)
 
-Rust-аддон работает как основной: `boot: auto`, `state: started`, рабочие топики `deltaups/…`.
+Rust-приложение работает как основной: `boot: auto`, `state: started`, рабочие топики `deltaups/…`.
 Python-версия 1.2.1 остановлена и переведена в `boot: manual` — сама не поднимется и не будет
 конфликтовать за топики и веб-сессию карты. Сущности и дашборд остались прежними, ничего
 перенастраивать не пришлось.
