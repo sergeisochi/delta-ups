@@ -40,6 +40,16 @@ SRC_TEXT = {1: "другое", 2: "нет выхода", 3: "сеть", 4: "ба
 BATT_TEXT = {1: "неизвестно", 2: "норма", 3: "низкий заряд", 4: "разряжена"}
 
 
+USAGE = """ИБП Delta через SNMPv1 (UPS-MIB, карта InsightPower)
+
+  python3 tools/snmp_check.py <ip>          прочитать ИБП и напечатать отчёт
+  python3 tools/snmp_check.py <ip> --json   то же в JSON (для скриптов и HA-шаблонов)
+  python3 tools/snmp_check.py --help        эта справка
+
+По умолчанию опрашивается 192.168.1.137. Карта понимает только SNMPv1 (community public, read-only),
+таймаут — 2 с на попытку. Коды выхода: 0 — данные получены, 1 — ошибка/таймаут, 2 — неверные аргументы.
+"""
+
 def _len(n: int) -> bytes:
     if n < 0x80:
         return bytes([n])
@@ -177,6 +187,14 @@ def check(host, as_json=False):
 
 
 if __name__ == "__main__":
+    if any(a in ("-h", "--help") for a in sys.argv[1:]):
+        print(USAGE)
+        sys.exit(0)
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    unknown = [a for a in sys.argv[1:] if a.startswith("--") and a != "--json"]
+    if unknown:
+        print(f"неизвестный флаг: {unknown[0]}\n", file=sys.stderr)
+        print(USAGE, file=sys.stderr)
+        sys.exit(2)
     host = args[0] if args else "192.168.1.137"
     sys.exit(check(host, as_json="--json" in sys.argv))

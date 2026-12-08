@@ -82,7 +82,10 @@ jobs:
           python-version: '3.12'
       - name: Синтаксис
         run: python3 -m py_compile tools/*.py
-      - name: --help у утилит
+      - name: --help и коды выхода утилит
         run: |
-          python3 tools/snmp_check.py --help
-          python3 tools/find_cards.py --help || true
+          python3 tools/snmp_check.py --help > /dev/null
+          python3 tools/find_cards.py --help > /dev/null
+          python3 tools/delta_card.py --help > /dev/null
+          # неизвестный флаг должен давать код 2, а не пытаться опрашивать сеть
+          if python3 tools/snmp_check.py --nonsense > /dev/null 2>&1; then exit 1; fi

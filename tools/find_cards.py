@@ -15,6 +15,15 @@ import urllib.request
 KEYWORDS = ("ups web", "insightpower", "delta", "ups server")
 
 
+USAGE = """Поиск сетевых карт Delta InsightPower в подсети
+
+  python3 tools/find_cards.py                   просканировать 192.168.1.0/24
+  python3 tools/find_cards.py 192.168.1.0/24    указать подсеть явно
+  python3 tools/find_cards.py --help            эта справка
+
+Карта считается найденной, если отвечает по HTTP или SNMPv1. Сканирование параллельное (48 потоков).
+"""
+
 def probe(ip: str) -> tuple[str, str] | None:
     for port in (80, 8080):
         try:
@@ -52,4 +61,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if any(a in ("-h", "--help") for a in sys.argv[1:]):
+        print(USAGE)
+        sys.exit(0)
     sys.exit(main())
