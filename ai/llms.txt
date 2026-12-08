@@ -27,6 +27,7 @@
 - [Home Assistant: аддон и карта](06-home-assistant.md)
 - [Парк карт и сброс](07-fleet-reset.md)
 - [Диагностика](08-troubleshooting.md)
+- [Сброс карты к заводским](09-factory-reset.md)
 - [Исходные заметки по плате](99-original-notes.md)
 - [Описание аддона (оригинал)](../deltaups/README.md)
 

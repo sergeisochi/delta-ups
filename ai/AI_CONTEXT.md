@@ -60,7 +60,9 @@
   `a` Reset All To Default, `z` Exit Without Save, `0` Save And Exit.
 * `[2]`: IP, mask, gw, DNS, BOOTP/DHCP (`5`), HTTP/Telnet enable, порты, `c` Host Name, `d` Contactor,
   `e` Location, `f` Status Stable, `0` Back. Адреса вводятся с ведущими нулями.
-* Сброс: `[a]` → `Are You Sure? [Y]es/[N]o =>` → **заглавная `Y`** → back to normal mode.
+* Сброс: `[a]` → `Are You Sure? [Y]es/[N]o =>` → **заглавная `Y`** → back to normal mode
+  → `Password:`; затем снова `rstadmin` → `admin`, `[2]` → `[5]` (переключатель DHCP) → `[c]` имя
+  → `[0]` Save And Exit, ждать 20–25 с. Полная процедура и реальный лог — `docs/09-factory-reset.md`.
 * Заводское: `192.168.1.100/24`, gw `.254`, DHCP off, hostname `INSIGHTPOWER`.
 
 ## 5. Веб
