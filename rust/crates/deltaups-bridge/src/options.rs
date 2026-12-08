@@ -8,18 +8,12 @@ use std::path::Path;
 use serde::{Deserialize, Deserializer};
 
 /// `ups_list` в файле опций: массив строк или текст с `\n`.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct UpsList(pub Vec<String>);
 
 impl UpsList {
     pub fn joined(&self) -> String {
         self.0.join("\n")
-    }
-}
-
-impl Default for UpsList {
-    fn default() -> Self {
-        UpsList(Vec::new())
     }
 }
 

@@ -377,7 +377,7 @@ fn run_bridge(args: &Args, opts: &Options, entries: Vec<UpsEntry>) -> Result<(),
         if now >= next_poll {
             next_poll = now + poll;
             for entry in &entries {
-                poll_entry(&client, &prefix, entry, opts, &args, &mut last_seen);
+                poll_entry(&client, &prefix, entry, opts, args, &mut last_seen);
             }
         }
         let wait = next_poll.saturating_duration_since(Instant::now());

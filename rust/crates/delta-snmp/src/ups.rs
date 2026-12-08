@@ -124,9 +124,10 @@ pub struct UpsData {
 
 /// Один SNMP GET на все OID. Возвращает карту «ключ → значение».
 pub fn read_raw(cfg: &UpsConfig) -> Result<HashMap<String, Value>, UpsError> {
+    // Карты InsightPower живут в IPv4-сетях, поэтому сокет всегда IPv4:
+    // адрес назначения — "<host>:161", источник — любой свободный порт.
     let addr = format!("{}:{}", cfg.host, SNMP_PORT);
-    let local = if cfg.host.contains(':') { "0.0.0.0:0" } else { "0.0.0.0:0" };
-    let socket = UdpSocket::bind(local)?;
+    let socket = UdpSocket::bind("0.0.0.0:0")?;
     socket.set_read_timeout(Some(cfg.timeout))?;
 
     let oids: Vec<&str> = OIDS.iter().map(|d| d.oid).collect();

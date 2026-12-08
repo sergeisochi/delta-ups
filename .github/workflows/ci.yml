@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/**'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    paths:
+      - 'rust/**'
+  workflow_dispatch:
+
+jobs:
+  rust:
+    name: Rust — тесты и сборка
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Зависимости из vendor.tgz (офлайн, как в аддоне)
+        run: tar -xzf vendor.tgz
+
+      - name: cargo test
+        run: cargo test --offline --all-targets
+
+      - name: cargo build --release
+        run: cargo build --release --offline --bin deltaups-bridge
+
+      - name: cargo clippy
+        run: cargo clippy --offline --all-targets -- -D warnings
+
+      - name: Размер и версия бинаря
+        run: |
+          ls -lh target/release/deltaups-bridge
+          ./target/release/deltaups-bridge --version
+
+  addon-manifest:
+    name: Манифест аддона и переводы
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Проверить config.yaml и переводы
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 - <<'PY'
+          import sys, yaml, pathlib
+          cfg = yaml.safe_load(pathlib.Path("rust/config.yaml").read_text(encoding="utf-8"))
+          options, schema = set(cfg["options"]), set(cfg["schema"])
+          problems = []
+          if options != schema:
+              problems.append(f"опции и схема расходятся: {options ^ schema}")
+          for field in ("name", "version", "slug", "description", "arch"):
+              if not cfg.get(field):
+                  problems.append(f"нет поля {field}")
+          if "mqtt:want" not in (cfg.get("services") or []):
+              problems.append("нет services: mqtt:want")
+          for lang in ("ru", "en"):
+              path = pathlib.Path(f"rust/translations/{lang}.yaml")
+              tr = yaml.safe_load(path.read_text(encoding="utf-8"))["configuration"]
+              missing = options - set(tr)
+              if missing:
+                  problems.append(f"{lang}.yaml: нет описания {sorted(missing)}")
+          if problems:
+              print("\n".join("ОШИБКА: " + p for p in problems)); sys.exit(1)
+          print(f"манифест ок: {len(options)} опций, переводы полные")
+          PY
+
+  python-tools:
+    name: Python-утилиты
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Синтаксис
+        run: python3 -m py_compile tools/*.py
+      - name: --help у утилит
+        run: |
+          python3 tools/snmp_check.py --help
+          python3 tools/find_cards.py --help || true

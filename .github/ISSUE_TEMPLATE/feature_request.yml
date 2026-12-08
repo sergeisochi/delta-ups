@@ -1,0 +1,21 @@
+name: Идея или новая модель
+description: Чего не хватает — сущности, команды, поддержка другого ИБП
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Что хотелось бы
+      description: Опишите задачу, а не только решение («хочу видеть температуру батареи в HA»)
+    validations: { required: true }
+  - type: input
+    id: hardware
+    attributes:
+      label: На каком железе
+      placeholder: Delta Amplon R + InsightPower 1.17e
+  - type: textarea
+    id: snmp
+    attributes:
+      label: Если дело в OID — добавьте вывод
+      description: '`snmpwalk -v1 -c public <ip> .1.3.6.1.4.1.3808` (можно фрагмент)'
+      render: shell

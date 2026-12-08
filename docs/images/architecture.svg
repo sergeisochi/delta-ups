@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="400" viewBox="0 0 1250 400" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f7893"/>
+    </marker>
+    <marker id="arrowamber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb347"/>
+    </marker>
+    <linearGradient id="cardglow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12203a"/><stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1250" height="400" fill="#05080e"/>
+
+  <!-- 1. ИБП -->
+  <rect x="28" y="128" width="196" height="112" rx="14" fill="#0b1220" stroke="#22314a" stroke-width="2"/>
+  <text x="126" y="158" fill="#eaf6ff" font-size="15" font-weight="700" text-anchor="middle">ИБП Delta</text>
+  <text x="126" y="180" fill="#eaf6ff" font-size="15" font-weight="700" text-anchor="middle">Amplon R 1 кВА</text>
+  <text x="126" y="205" fill="#5f7893" font-size="12" text-anchor="middle">GES102R202035</text>
+  <text x="126" y="223" fill="#5f7893" font-size="12" text-anchor="middle">АКБ 41,5 В · 700 Вт</text>
+
+  <line x1="228" y1="184" x2="262" y2="184" stroke="#5f7893" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2. карта -->
+  <rect x="266" y="96" width="272" height="176" rx="14" fill="url(#cardglow)" stroke="#ffb347" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="402" y="126" fill="#ffb347" font-size="15" font-weight="700" text-anchor="middle">Сетевая карта</text>
+  <text x="402" y="146" fill="#ffb347" font-size="15" font-weight="700" text-anchor="middle">Delta InsightPower</text>
+  <text x="402" y="170" fill="#eaf6ff" font-size="12" text-anchor="middle">прошивка 1.17e · 2008 г.</text>
+  <text x="402" y="196" fill="#5f7893" font-size="12" text-anchor="middle">SNMPv1 · udp/161 · public (RO)</text>
+  <text x="402" y="214" fill="#5f7893" font-size="12" text-anchor="middle">HTTP · tcp/80 · challenge-логин</text>
+  <text x="402" y="232" fill="#5f7893" font-size="12" text-anchor="middle">COM · 2400 8N1 · console</text>
+  <text x="402" y="256" fill="#5f7893" font-size="11" text-anchor="middle">LAN = левый RJ45, COM = правый</text>
+
+  <line x1="542" y1="184" x2="576" y2="184" stroke="#5f7893" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3. аддон -->
+  <rect x="580" y="96" width="286" height="176" rx="14" fill="url(#cardglow)" stroke="#ffb347" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="723" y="126" fill="#ffb347" font-size="15" font-weight="700" text-anchor="middle">Аддон Home Assistant</text>
+  <text x="723" y="146" fill="#eaf6ff" font-size="13" font-weight="700" text-anchor="middle">Rust 2.0.0 · Python 1.2.1</text>
+  <text x="723" y="172" fill="#5f7893" font-size="12" text-anchor="middle">опрос 30 с, UPS-MIB RFC 1628</text>
+  <text x="723" y="190" fill="#5f7893" font-size="12" text-anchor="middle">команды через веб-карту</text>
+  <text x="723" y="208" fill="#5f7893" font-size="12" text-anchor="middle">брокер MQTT — от Supervisor</text>
+  <text x="723" y="232" fill="#5f7893" font-size="11" text-anchor="middle">services: mqtt:want · map: config:rw</text>
+  <text x="723" y="252" fill="#5f7893" font-size="11" text-anchor="middle">бинарь 734 КБ · 43 теста</text>
+
+  <line x1="870" y1="184" x2="904" y2="184" stroke="#5f7893" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4. MQTT -->
+  <rect x="908" y="112" width="150" height="144" rx="14" fill="#0b1220" stroke="#22314a" stroke-width="2"/>
+  <text x="983" y="142" fill="#eaf6ff" font-size="15" font-weight="700" text-anchor="middle">MQTT</text>
+  <text x="983" y="164" fill="#5f7893" font-size="11" text-anchor="middle">Mosquitto</text>
+  <text x="983" y="186" fill="#5f7893" font-size="11" text-anchor="middle">deltaups/&lt;id&gt;/state</text>
+  <text x="983" y="204" fill="#5f7893" font-size="11" text-anchor="middle">…/status online</text>
+  <text x="983" y="222" fill="#5f7893" font-size="11" text-anchor="middle">…/cmd → cmd_result</text>
+  <text x="983" y="244" fill="#5f7893" font-size="11" text-anchor="middle">retained</text>
+
+  <line x1="1062" y1="184" x2="1096" y2="184" stroke="#5f7893" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 5. HA -->
+  <rect x="1100" y="96" width="126" height="176" rx="14" fill="#0b1220" stroke="#22314a" stroke-width="2"/>
+  <text x="1163" y="126" fill="#eaf6ff" font-size="15" font-weight="700" text-anchor="middle">Home</text>
+  <text x="1163" y="146" fill="#eaf6ff" font-size="15" font-weight="700" text-anchor="middle">Assistant</text>
+  <text x="1163" y="176" fill="#5f7893" font-size="11" text-anchor="middle">11 сущностей</text>
+  <text x="1163" y="194" fill="#5f7893" font-size="11" text-anchor="middle">на ИБП</text>
+  <text x="1163" y="220" fill="#5f7893" font-size="11" text-anchor="middle">панель</text>
+  <text x="1163" y="238" fill="#ffb347" font-size="11" text-anchor="middle">delta-ups</text>
+  <text x="1163" y="258" fill="#5f7893" font-size="11" text-anchor="middle">карта</text>
+
+  <!-- внешний источник -->
+  <rect x="580" y="308" width="286" height="66" rx="12" fill="#0b1220" stroke="#22314a" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="723" y="332" fill="#eaf6ff" font-size="13" font-weight="700" text-anchor="middle">Внешний источник: ESP32</text>
+  <text x="723" y="352" fill="#5f7893" font-size="11" text-anchor="middle">читает COM-порт ИБП без карты → публикует JSON</text>
+  <path d="M 866 330 C 920 330 940 300 950 262" fill="none" stroke="#ffb347" stroke-opacity="0.6" stroke-width="2"
+        stroke-dasharray="6 5" marker-end="url(#arrowamber)"/>
+
+  <!-- инструменты -->
+  <text x="28" y="300" fill="#5f7893" font-size="12">snmp_check.py · find_cards.py</text>
+  <text x="28" y="320" fill="#5f7893" font-size="12">delta_card.py · delta-card (Rust)</text>
+  <text x="28" y="352" fill="#5f7893" font-size="11">консоль 2400 8N1, сброс к заводским — docs/09</text>
+</svg>

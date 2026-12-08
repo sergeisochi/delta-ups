@@ -1,3 +1,3 @@
-name: DSH add-ons (офис 192.168.1.0/24)
-url: http://192.168.1.114/sergei/ha-deltaups
-maintainer: dsh <dsh@dsh.local>
+name: ИБП Delta (аддоны Home Assistant)
+url: https://github.com/sergeisochi/delta-ups
+maintainer: Sergei <sergeisochi@users.noreply.github.com>

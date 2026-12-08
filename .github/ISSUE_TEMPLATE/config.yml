@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Документация по проекту
+    url: https://github.com/sergeisochi/delta-ups/tree/main/docs
+    about: Сначала загляните сюда — там разбор карты, SNMP-грабли, сброс к заводским и диагностика.

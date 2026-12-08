@@ -1,0 +1,47 @@
+name: Баг или «не работает на моём ИБП»
+description: Что-то не читается, не управляется или падает
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт! Чем больше фактов о железе — тем быстрее найдём причину.
+        **Не вставляйте пароли и токены** — заменяйте на `<секрет>`.
+  - type: input
+    id: ups
+    attributes:
+      label: Модель ИБП
+      placeholder: Delta Amplon R 1 кВА, GES102R202035
+    validations: { required: true }
+  - type: input
+    id: firmware
+    attributes:
+      label: Прошивка веб-карты
+      description: Видна в веб-интерфейсе карты — `UPS Web Version`
+      placeholder: 1.17e
+    validations: { required: true }
+  - type: dropdown
+    id: addon
+    attributes:
+      label: Что используете
+      options: [Аддон «ИБП Delta (Rust)» 2.0.0, Аддон «ИБП Delta (сетевая карта)» 1.2.1, Только утилиты (snmp_check / delta_card), Свой код / библиотека]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: Что происходит
+      description: Ожидаемое и фактическое поведение
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи и вывод
+      description: |
+        Журнал аддона, `python3 tools/snmp_check.py <ip>`, `snmpwalk -v1 -c public <ip> .1.3.6.1.4.1.3808`
+        (уберите из вывода серийники/пароли, если считаете их приватными)
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: Версия HA и аддона
+      placeholder: HA 2026.12.0, аддон 2.0.0
