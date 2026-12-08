@@ -61,6 +61,16 @@ OID лежат в таблицах UPS-MIB (RFC 1628), веб-вход — че�
 <br>
 
 <p align="center">
+  <img src="docs/images/app-info.png" alt="Приложение в Home Assistant: вкладка «Информация»" width="640"><br>
+  <sub>Так это выглядит в Home Assistant: <code>Настройки → Приложения → ИБП Delta (Rust)</code> — вкладка «Информация»</sub>
+</p>
+
+<p align="center">
+  <img src="docs/images/app-config.png" alt="Настройки приложения: список ИБП и опрос" width="640"><br>
+  <sub>Вкладка «Настройки»: <code>ups_list</code> — по строке на ИБП, остальное по умолчанию (секрет карты на скриншоте заменён заглушкой)</sub>
+</p>
+
+<p align="center">
   <img src="docs/images/card.png" alt="Карточка ИБП" width="420"><br>
   <sub>Карточка <code>custom:delta-ups-card</code> для панели отдельного ИБП</sub>
 </p>
