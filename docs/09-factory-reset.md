@@ -128,7 +128,7 @@ python3 tools/delta_card.py provision --hostname UPS-CARD-11   # сброс + DH
 # другой порт:  --port /dev/ttyUSB1     логи: tools/logs/card-<дата>.log
 ```
 
-### c) Rust-инструмент (ветка `rust`, на живой карте пока не гонялся)
+### c) Rust-инструмент (`rust/`, на живой карте пока не гонялся)
 
 ```bash
 rust/target/release/delta-card probe --port /dev/ttyUSB0
