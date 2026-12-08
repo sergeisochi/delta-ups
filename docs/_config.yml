@@ -1,0 +1,18 @@
+# GitHub Pages: публикуем только лендинг и картинки, техническую документацию
+# читают в репозитории (её страницы ссылаются друг на друга и на корневой README).
+theme: jekyll-theme-minimal
+title: ИБП Delta → Home Assistant
+description: Аддон для сетевой карты Delta InsightPower — SNMPv1 и веб-управление в MQTT discovery
+exclude:
+  - 01-ups-amplon-r.md
+  - 02-card-hardware.md
+  - 03-snmp.md
+  - 04-card-console.md
+  - 05-card-web.md
+  - 06-home-assistant.md
+  - 07-fleet-reset.md
+  - 08-troubleshooting.md
+  - 09-factory-reset.md
+  - 10-rust-bridge.md
+  - 11-install-addon.md
+  - 99-original-notes.md
