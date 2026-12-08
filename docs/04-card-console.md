@@ -75,6 +75,9 @@ admin                →  Main Menu (через 10–25 с)
 
 ## 4.5 Сброс к заводским
 
+Подробная отдельная страница (реальный лог, заводские значения, проверка, парк карт) —
+[docs/09-factory-reset.md](09-factory-reset.md).
+
 ```
 [a]  →  Are You Sure? [Y]es/[N]o =>
 Y    →  To back to normal mode, please set the dip SW1 SW2 OFF.

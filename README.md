@@ -21,6 +21,7 @@ Home Assistant, карточка с плитками ИБП, пакетный с
 | [docs/06-home-assistant.md](docs/06-home-assistant.md) | аддон `deltaups`: опции, MQTT-топики, сущности, карта, дашборд, управление |
 | [docs/07-fleet-reset.md](docs/07-fleet-reset.md) | парк из 10 карт: пакетный сброс, таблица MAC/адресов, режим DHCP |
 | [docs/08-troubleshooting.md](docs/08-troubleshooting.md) | все известные проблемы и их лечение |
+| **[docs/09-factory-reset.md](docs/09-factory-reset.md)** | **сброс карты к заводским: консоль, лог, заводские значения, проверка, автоматизация** |
 | [docs/99-original-notes.md](docs/99-original-notes.md) | исходные заметки по плате (ведение с 17.10.2026), как есть |
 
 Для нейросетей: **[ai/llms.txt](ai/llms.txt)** · **[ai/AI_CONTEXT.md](ai/AI_CONTEXT.md)** ·
@@ -73,6 +74,16 @@ Home Assistant, карточка с плитками ИБП, пакетный с
 * **Управление**: тест батареи (10 с или до низкого заряда), симуляция пропадания/возврата сети,
   отмена отключения, зуммер — кнопками с карточки.
 * **Парк карт**: 10 карт сброшены к заводским и переведены на DHCP, готовы к установке в ИБП.
+
+### Сброс карты к заводским — коротко
+
+```
+COM (правый RJ45 без LED), 2400 8N1:  Enter → rstadmin → admin
+→ [a] Reset All To Default → Y (только заглавная!) → [2]→[5] DHCP, [c] имя → [0] Save And Exit
+```
+
+Пошагово, с реальным логом консоли и заводскими значениями — **[docs/09-factory-reset.md](docs/09-factory-reset.md)**.
+Автоматизация: `python3 tools/delta_card.py provision --hostname UPS-CARD-11`.
 
 ---
 
